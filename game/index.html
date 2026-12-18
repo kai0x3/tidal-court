@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lanterns of the Tidal Court — a card duel</title>
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<div id="app">
+  <!-- Title -->
+  <section id="screen-title" class="screen">
+    <h1>Lanterns of the<br><span class="gold">Tidal Court</span></h1>
+    <p class="tagline">A card duel against the Keeper. Spend Tide, summon the shore's
+      strangest creatures, and relight every lantern before the tide takes yours.</p>
+    <div id="fan" class="fan"></div>
+    <div class="menu">
+      <button id="play-btn" class="big-btn">🏮 Play the Duel</button>
+      <span class="diff">Keeper:
+        <button data-diff="Casual">Casual</button>
+        <button data-diff="Standard" class="on">Standard</button>
+        <button data-diff="Master">Master</button>
+      </span>
+      <button id="how-btn" class="ghost-btn">How to play</button>
+    </div>
+    <div id="howto" class="howto hidden">
+      <b>Goal:</b> reduce the Keeper from 30 ♥ Life to 0 before he does the same to you.<br>
+      <b>Play cards:</b> click a glowing card in your hand — its blue <b>Tide cost</b> is paid from your Tide,
+      which grows by 1 every turn (max 8). Keys <b>1–8</b> also play cards.<br>
+      <b>Attack:</b> creatures strike from the next turn (<b>Rush</b> at once). Click a gold-ringed creature,
+      then an enemy creature or the Keeper. <b>⚔ Attack</b> and <b>♥ Health</b> are on every card;
+      <b>Guard</b> creatures must be attacked first. <b>Draw / Heal / Bloom</b> trigger when played; spells act at once.<br>
+      <b>Keys:</b> E or Enter ends your turn · M mutes. Fully offline, no network.
+    </div>
+  </section>
+
+  <!-- Battle -->
+  <section id="screen-battle" class="screen hidden">
+    <div id="foe-row" class="topbar"></div>
+    <div id="opp-hand" class="opp-hand" title="The Keeper's hand"></div>
+    <div id="foe-board" class="board"></div>
+    <div class="midrow"><div id="log"></div><button id="end-turn">End Turn ⏭</button></div>
+    <div id="you-board" class="board"></div>
+    <div id="you-row" class="topbar"></div>
+    <div id="hand" class="hand"></div>
+  </section>
+
+  <!-- Win / Loss share one layout, filled by renderEnd -->
+  <section id="screen-win" class="screen hidden">
+    <div class="end-art" id="end-art">🏮</div>
+    <div class="end-title" id="end-title">The Lanterns Are Lit!</div>
+    <p class="tagline" id="end-line"></p>
+    <div class="end-stats" id="end-stats"></div>
+    <div class="menu">
+      <button id="again-btn" class="big-btn">↻ Play Again</button>
+      <button id="title-btn" class="ghost-btn">Title screen</button>
+    </div>
+  </section>
+  <section id="screen-loss" class="screen hidden"></section>
+</div>
+<script src="src/cards.js"></script>
+<script src="src/audio.js"></script>
+<script src="src/main.js"></script>
+</body>
+</html>
